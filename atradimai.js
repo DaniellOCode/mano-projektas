@@ -2,6 +2,8 @@ const weekSelect = document.querySelector("#savaite");
 const topicSelect = document.querySelector("#tema");
 const sortSelect = document.querySelector("#rikiavimas");
 const nameSearch = document.querySelector("#pavadinimas");
+const copyLinkButton = document.querySelector("#kopijuoti-nuoroda");
+const copyFeedback = document.querySelector("#kopijavimo-busena");
 const projectList = document.querySelector("#projektai");
 const statusLine = document.querySelector("#rezultatai");
 const cardTemplate = document.querySelector("#kortele");
@@ -75,6 +77,20 @@ function updateLink() {
   }
   if (url.href !== location.href) {
     history.replaceState(history.state, "", url);
+    copyFeedback.textContent = "";
+  }
+}
+
+async function copyLink() {
+  const link = location.href;
+  let message = "Nuoroda nukopijuota.";
+  try {
+    await navigator.clipboard.writeText(link);
+  } catch {
+    message = "Nuorodos nukopijuoti nepavyko. Nukopijuok ją iš adreso juostos.";
+  }
+  if (location.href === link) {
+    copyFeedback.textContent = message;
   }
 }
 
@@ -159,11 +175,13 @@ async function showCatalog() {
   sortSelect.addEventListener("change", showSelectedEdition);
   topicSelect.addEventListener("change", applyFilter);
   nameSearch.addEventListener("input", applyFilter);
+  copyLinkButton.addEventListener("click", copyLink);
   weekSelect.disabled = weeks.length < 2;
   topicSelect.disabled = false;
   sortSelect.disabled = false;
   nameSearch.disabled = false;
   showEdition(byWeek.get(weekSelect.value), params.get("tema") ?? "");
+  copyLinkButton.disabled = false;
 }
 
 showCatalog().catch(() => {
