@@ -81,5 +81,171 @@
       "stars": 1529,
       "idea": "Sukurti suderintos išvaizdos vidinio įrankio mygtukus, formas ir lenteles."
     }
+  ],
+  "archive": [
+    {
+      "date": "2026-11-23",
+      "source": "gitstock",
+      "projects": [
+        {
+          "name": "Plannotator",
+          "repository": "backnotprop/plannotator",
+          "topic": "Programavimas",
+          "stars": 2815,
+          "description": "Viena vieta peržiūrėti AI agentų planus, palikti pastabas ir aptarti kodo pakeitimus.",
+          "idea": "Prieš kuriant naują puslapio funkciją pažymėti, kurias agento plano dalis reikėtų patikslinti."
+        },
+        {
+          "name": "Stitch Skills",
+          "repository": "google-labs-code/stitch-skills",
+          "topic": "Dizainas",
+          "stars": 2683,
+          "description": "Įgūdžių rinkinys, padedantis programavimo agentams dirbti su „Google Stitch“.",
+          "idea": "Sukurti du katalogo maketus ir pasirinkti tą, kuriame lengviau peržvelgti projektus."
+        },
+        {
+          "name": "Modern Web Guidance",
+          "repository": "GoogleChrome/modern-web-guidance-src",
+          "topic": "Programavimas",
+          "stars": 3575,
+          "description": "Naršyklių API ir šiuolaikinės žiniatinklio kūrimo gairės programavimo agentams.",
+          "idea": "Patikrinti, kaip patobulinti katalogo klaviatūros navigaciją ir pritaikymą telefonams."
+        },
+        {
+          "name": "Open Code Review",
+          "repository": "alibaba/open-code-review",
+          "topic": "Programavimas",
+          "stars": 3700,
+          "description": "Kodo peržiūros įrankis, derinantis automatines taisykles ir kalbos modelio pastabas.",
+          "idea": "Peržiūrėti katalogo pakeitimus prieš sujungiant „pull request“."
+        },
+        {
+          "name": "Last30Days",
+          "repository": "mvanhorn/last30days-skill",
+          "topic": "Tyrimai",
+          "stars": 4731,
+          "description": "AI agento įgūdis, apibendrinantis pastarųjų 30 dienų diskusijas pasirinkta tema.",
+          "idea": "Parengti mėnesio apžvalgą apie atvirojo kodo įrankius, pridedant nuorodas į diskusijas."
+        },
+        {
+          "name": "Chrome DevTools MCP",
+          "repository": "ChromeDevTools/chrome-devtools-mcp",
+          "topic": "Programavimas",
+          "stars": 2268,
+          "description": "Leidžia programavimo agentams tikrinti ir derinti svetaines „Chrome“ naršyklėje.",
+          "idea": "Patikrinti, ar visos katalogo kortelės telpa siaurame telefono ekrane."
+        },
+        {
+          "name": "Claude Trading Skills",
+          "repository": "tradermonty/claude-trading-skills",
+          "topic": "Finansai",
+          "stars": 2616,
+          "description": "„Claude Code“ įgūdžių rinkinys rinkos duomenims analizuoti ir grafikams kurti.",
+          "idea": "Naudojant viešus istorinius duomenis parengti kelių indeksų palyginimo grafiką."
+        },
+        {
+          "name": "AG-UI",
+          "repository": "ag-ui-protocol/ag-ui",
+          "topic": "Programavimas",
+          "stars": 3620,
+          "description": "Protokolas, sujungiantis AI agentą su programėlės naudotojo sąsaja.",
+          "idea": "Paieškos įrankyje rodyti, kada agentas renka šaltinius ir kada rengia santrauką."
+        },
+        {
+          "name": "Astryx",
+          "repository": "meta/astryx",
+          "topic": "Dizainas",
+          "stars": 3626,
+          "description": "Atvirojo kodo dizaino sistema su pritaikomais sąsajos komponentais.",
+          "idea": "Sukurti suderintos išvaizdos vidinio įrankio mygtukus, formas ir lenteles."
+        },
+        {
+          "name": "HermesEnabler",
+          "repository": "pookjw/HermesEnabler",
+          "topic": "Kita",
+          "description": "Įrankis, skirtas „Hermès“ ciferblatams įjungti „Apple Watch“ įrenginiuose.",
+          "stars": 461
+        }
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "source": "gitstock",
+      "projects": [
+        {
+          "name": "Modern Web Guidance",
+          "repository": "GoogleChrome/modern-web-guidance-src",
+          "topic": "Programavimas",
+          "stars": 5692,
+          "description": "Naršyklių API ir šiuolaikinės žiniatinklio kūrimo gairės programavimo agentams.",
+          "idea": "Patikrinti, kaip patobulinti katalogo klaviatūros navigaciją ir pritaikymą telefonams."
+        },
+        {
+          "name": "Astryx",
+          "repository": "meta/astryx",
+          "topic": "Dizainas",
+          "stars": 13501,
+          "description": "Atvirojo kodo dizaino sistema su pritaikomais sąsajos komponentais.",
+          "idea": "Sukurti suderintos išvaizdos vidinio įrankio mygtukus, formas ir lenteles."
+        },
+        {
+          "name": "Plannotator",
+          "repository": "backnotprop/plannotator",
+          "topic": "Programavimas",
+          "stars": 1719,
+          "description": "Viena vieta peržiūrėti AI agentų planus, palikti pastabas ir aptarti kodo pakeitimus.",
+          "idea": "Prieš kuriant naują puslapio funkciją pažymėti, kurias agento plano dalis reikėtų patikslinti."
+        },
+        {
+          "name": "Anthropic Skills",
+          "repository": "anthropics/skills",
+          "topic": "Dirbtinis intelektas",
+          "description": "Viešas AI agentų įgūdžių pavyzdžių rinkinys.",
+          "stars": 6077
+        },
+        {
+          "name": "Agent Browser",
+          "repository": "vercel-labs/agent-browser",
+          "topic": "Automatizavimas",
+          "description": "Komandinės eilutės įrankis, leidžiantis AI agentams valdyti naršyklę.",
+          "stars": 4217
+        },
+        {
+          "name": "Sure",
+          "repository": "we-promise/sure",
+          "topic": "Finansai",
+          "description": "Asmeninių finansų tvarkymo programėlė.",
+          "stars": 4556
+        },
+        {
+          "name": "Daily Stock Analysis",
+          "repository": "ZhuLinsen/daily_stock_analysis",
+          "topic": "Finansai",
+          "description": "Akcijų rinkų analizės įrankis, derinantis rinkos duomenis, naujienas ir automatinius pranešimus.",
+          "stars": 4548
+        },
+        {
+          "name": "Sherlock",
+          "repository": "sherlock-project/sherlock",
+          "topic": "Tyrimai",
+          "description": "Ieško viešų paskyrų skirtingose platformose pagal naudotojo vardą.",
+          "stars": 10412
+        },
+        {
+          "name": "Elephant Goldfish Model",
+          "repository": "google/elephant-goldfish-model",
+          "topic": "Programavimas",
+          "description": "Atvirojo kodo papildinys programinei įrangai projektuoti ir peržiūrėti su AI agentais.",
+          "stars": 5060
+        },
+        {
+          "name": "MuJoCo",
+          "repository": "google-deepmind/mujoco",
+          "topic": "Modeliavimas",
+          "description": "Fizikos simuliatorius, modeliuojantis judėjimą ir kūnų sąveiką.",
+          "stars": 1922
+        }
+      ]
+    }
   ]
 }
