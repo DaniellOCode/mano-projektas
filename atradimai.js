@@ -2,6 +2,7 @@ const weekSelect = document.querySelector("#savaite");
 const topicSelect = document.querySelector("#tema");
 const sortSelect = document.querySelector("#rikiavimas");
 const nameSearch = document.querySelector("#pavadinimas");
+const resetFiltersButton = document.querySelector("#isvalyti-filtrus");
 const copyLinkButton = document.querySelector("#kopijuoti-nuoroda");
 const copyFeedback = document.querySelector("#kopijavimo-busena");
 const projectList = document.querySelector("#projektai");
@@ -175,12 +176,20 @@ async function showCatalog() {
   sortSelect.addEventListener("change", showSelectedEdition);
   topicSelect.addEventListener("change", applyFilter);
   nameSearch.addEventListener("input", applyFilter);
+  resetFiltersButton.addEventListener("click", () => {
+    weekSelect.value = weeks[0];
+    nameSearch.value = "";
+    topicSelect.value = "";
+    sortSelect.value = "trending";
+    showSelectedEdition();
+  });
   copyLinkButton.addEventListener("click", copyLink);
   weekSelect.disabled = weeks.length < 2;
   topicSelect.disabled = false;
   sortSelect.disabled = false;
   nameSearch.disabled = false;
   showEdition(byWeek.get(weekSelect.value), params.get("tema") ?? "");
+  resetFiltersButton.disabled = false;
   copyLinkButton.disabled = false;
 }
 
