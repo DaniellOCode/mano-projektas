@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Savaitinis dešimties populiarėjančių „GitHub“ projektų sąrašas.">
   <title>GitHub atradimai</title>
-  <link rel="stylesheet" href="./stilius.css?v=paieska">
-  <script src="./atradimai.js?v=nuorodos" defer></script>
+  <link rel="stylesheet" href="./stilius.css?v=kopijavimas">
+  <script src="./atradimai.js?v=kopijavimas" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -48,9 +48,13 @@
             <label for="pavadinimas">Projekto pavadinimas</label>
             <input id="pavadinimas" type="search" aria-controls="projektai" disabled>
           </div>
+          <button id="kopijuoti-nuoroda" class="copy-link" type="button" disabled>Kopijuoti nuorodą</button>
         </div>
       </div>
-      <p id="rezultatai" class="results" role="status">Įkeliami projektai…</p>
+      <div class="catalog-feedback">
+        <p id="rezultatai" role="status">Įkeliami projektai…</p>
+        <p id="kopijavimo-busena" class="copy-feedback" role="status"></p>
+      </div>
       <noscript><p>Norint peržiūrėti katalogą ir filtruoti projektus, reikia įjungti „JavaScript“.</p></noscript>
       <ol class="projects" id="projektai"></ol>
       <template id="kortele">
