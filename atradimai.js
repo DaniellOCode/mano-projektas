@@ -1,5 +1,6 @@
 const weekSelect = document.querySelector("#savaite");
 const topicSelect = document.querySelector("#tema");
+const sortSelect = document.querySelector("#rikiavimas");
 const nameSearch = document.querySelector("#pavadinimas");
 const projectList = document.querySelector("#projektai");
 const statusLine = document.querySelector("#rezultatai");
@@ -71,14 +72,20 @@ function showEdition({ date, projects, source }) {
   editionDate.hidden = false;
   sourceLink.href = source === "gitstock" ? `https://gitstock.org/trending/weekly/${date}` : weeklySource;
 
-  const cards = projects.map((project, index) => {
+  const rankedProjects = projects.map((project, index) => ({ project, rank: index + 1 }));
+  if (sortSelect.value !== "trending") {
+    const direction = sortSelect.value === "stars-desc" ? -1 : 1;
+    rankedProjects.sort((a, b) => direction * (a.project.stars - b.project.stars) || a.rank - b.rank);
+  }
+
+  const cards = rankedProjects.map(({ project, rank }) => {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
     card.dataset.topic = project.topic;
     card.dataset.projectName = project.name.normalize().toLowerCase();
     const link = card.querySelector(".project-link");
     link.textContent = project.name;
     link.href = `https://github.com/${project.repository}`;
-    card.querySelector(".rank").textContent = `${index + 1} vieta`;
+    card.querySelector(".rank").textContent = `${rank} vieta`;
     card.querySelector(".topic").textContent = project.topic;
     const stars = card.querySelector(".stars");
     stars.textContent = `+${numberFormat.format(project.stars)} ★`;
@@ -111,13 +118,16 @@ async function showCatalog() {
   });
   weekSelect.replaceChildren(...options);
   weekSelect.value = dates[0];
-  weekSelect.addEventListener("change", () => showEdition(byDate.get(weekSelect.value)));
+  const showSelectedEdition = () => showEdition(byDate.get(weekSelect.value));
+  weekSelect.addEventListener("change", showSelectedEdition);
+  sortSelect.addEventListener("change", showSelectedEdition);
   topicSelect.addEventListener("change", applyFilter);
   nameSearch.addEventListener("input", applyFilter);
   weekSelect.disabled = dates.length < 2;
   topicSelect.disabled = false;
+  sortSelect.disabled = false;
   nameSearch.disabled = false;
-  showEdition(byDate.get(dates[0]));
+  showSelectedEdition();
 }
 
 showCatalog().catch(() => {
