@@ -12,6 +12,13 @@ const dateFormat = new Intl.DateTimeFormat("lt-LT", { dateStyle: "long", timeZon
 const liveSnapshot = "https://raw.githubusercontent.com/DaniellOCode/mano-projektas/trending-data/trending.json";
 const weeklySource = "https://github.com/trending?since=weekly";
 
+function weekStart(date) {
+  const monday = new Date(date);
+  const daysSinceMonday = (monday.getUTCDay() + 6) % 7;
+  monday.setUTCDate(monday.getUTCDate() - daysSinceMonday);
+  return monday.toISOString().slice(0, 10);
+}
+
 function isEdition(edition) {
   return /^\d{4}-\d{2}-\d{2}$/.test(edition?.date)
     && Number.isFinite(Date.parse(edition.date))
@@ -51,6 +58,26 @@ async function loadEditions() {
   return [seed, ...(seed.archive ?? [])];
 }
 
+function updateLink() {
+  const url = new URL(location.href);
+  const filters = {
+    savaite: weekSelect.value,
+    paieska: nameSearch.value,
+    tema: topicSelect.value,
+    rikiavimas: sortSelect.value === "trending" ? "" : sortSelect.value,
+  };
+  for (const [key, value] of Object.entries(filters)) {
+    if (value) {
+      url.searchParams.set(key, value);
+    } else {
+      url.searchParams.delete(key);
+    }
+  }
+  if (url.href !== location.href) {
+    history.replaceState(history.state, "", url);
+  }
+}
+
 function applyFilter() {
   const topic = topicSelect.value;
   const query = nameSearch.value.trim().normalize().toLowerCase();
@@ -64,9 +91,10 @@ function applyFilter() {
   statusLine.textContent = count
     ? `Rodoma ${count} iš ${projectList.children.length} projektų`
     : "Projektų pagal pasirinktus filtrus nerasta.";
+  updateLink();
 }
 
-function showEdition({ date, projects, source }) {
+function showEdition({ date, projects, source }, selectedTopic) {
   editionDate.dateTime = date;
   editionDate.textContent = dateFormat.format(new Date(date));
   editionDate.hidden = false;
@@ -102,7 +130,6 @@ function showEdition({ date, projects, source }) {
   projectList.replaceChildren(...cards);
 
   const topics = [...new Set(projects.map((project) => project.topic))].sort((a, b) => a.localeCompare(b, "lt"));
-  const selectedTopic = topicSelect.value;
   topicSelect.replaceChildren(new Option("Visos temos", ""), ...topics.map((topic) => new Option(topic, topic)));
   topicSelect.value = topics.includes(selectedTopic) ? selectedTopic : "";
   applyFilter();
@@ -110,24 +137,33 @@ function showEdition({ date, projects, source }) {
 
 async function showCatalog() {
   const editions = await loadEditions();
-  const byDate = new Map(editions.map((edition) => [edition.date, edition]));
-  const dates = [...byDate.keys()].sort().reverse();
-  const options = dates.map((date, index) => {
-    const label = dateFormat.format(new Date(date));
-    return new Option(index === 0 ? `${label} (naujausia)` : label, date);
+  const byWeek = new Map(editions.map((edition) => [weekStart(edition.date), edition]));
+  const weeks = [...byWeek.keys()].sort().reverse();
+  const options = weeks.map((week, index) => {
+    const label = dateFormat.format(new Date(byWeek.get(week).date));
+    return new Option(index === 0 ? `${label} (naujausia)` : label, week);
   });
+
+  const params = new URLSearchParams(location.search);
+  const requestedWeek = params.get("savaite");
+  const requestedSort = params.get("rikiavimas");
   weekSelect.replaceChildren(...options);
-  weekSelect.value = dates[0];
-  const showSelectedEdition = () => showEdition(byDate.get(weekSelect.value));
+  weekSelect.value = byWeek.has(requestedWeek) ? requestedWeek : weeks[0];
+  nameSearch.value = params.get("paieska") ?? "";
+  if ([...sortSelect.options].some((option) => option.value === requestedSort)) {
+    sortSelect.value = requestedSort;
+  }
+
+  const showSelectedEdition = () => showEdition(byWeek.get(weekSelect.value), topicSelect.value);
   weekSelect.addEventListener("change", showSelectedEdition);
   sortSelect.addEventListener("change", showSelectedEdition);
   topicSelect.addEventListener("change", applyFilter);
   nameSearch.addEventListener("input", applyFilter);
-  weekSelect.disabled = dates.length < 2;
+  weekSelect.disabled = weeks.length < 2;
   topicSelect.disabled = false;
   sortSelect.disabled = false;
   nameSearch.disabled = false;
-  showSelectedEdition();
+  showEdition(byWeek.get(weekSelect.value), params.get("tema") ?? "");
 }
 
 showCatalog().catch(() => {

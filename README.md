@@ -10,6 +10,8 @@ Laukelyje **Projekto pavadinimas** galima įvesti dalį pavadinimo. Paieška rod
 
 Laukelyje **Rikiavimas** galima pasirinkti „Trending“ tvarką arba išdėstyti rezultatus pagal per savaitę gautas žvaigždutes didėjančia ar mažėjančia tvarka. Kortelėse rodoma projekto vieta savaitės „Trending“ sąraše.
 
+Norėdamas pasidalyti pasirinkta savaite, paieška, tema ir rikiavimu, nukopijuok adresą iš naršyklės adreso juostos. Nuoroda išsaugo savaitę net paskelbus naujesnį dešimtuką.
+
 ## Savaitinis atnaujinimas
 
 „GitHub Actions“ atnaujina katalogą pirmadieniais 06:17 UTC ir pirmą kartą po darbo eigos sujungimo su `main`. Atnaujinimą galima paleisti ir rankiniu būdu skiltyje **Actions → Atnaujinti savaitės GitHub Trending → Run workflow**, pasirinkus `main`.
