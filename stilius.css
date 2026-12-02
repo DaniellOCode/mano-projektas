@@ -51,20 +51,23 @@ main { padding-block: 2.5rem 4rem; }
 .catalog-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 h2 { margin: 0; font-size: clamp(1.9rem, 4vw, 3rem); }
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
-.filter { position: relative; display: flex; align-items: center; min-width: 0; gap: .75rem; }
+.filter, .search-filter { display: flex; align-items: center; min-width: 0; gap: .75rem; }
+.filter { position: relative; }
 label { color: var(--muted); font-size: .9rem; }
 
-select {
-  appearance: none;
+select, input[type="search"] {
   min-width: 0;
   border: 1px solid var(--rule);
   border-radius: .35rem;
   color: var(--text);
   background: var(--surface);
   min-height: 2.8rem;
-  padding: .5rem 2.5rem .5rem .8rem;
+  padding: .5rem .8rem;
   font: inherit;
 }
+
+select { appearance: none; padding-right: 2.5rem; }
+input[type="search"] { width: 13rem; }
 
 .filter::after {
   content: "";

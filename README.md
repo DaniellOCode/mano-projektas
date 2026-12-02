@@ -1,10 +1,12 @@
 # GitHub atradimai
 
-Lietuviškas pirmųjų dešimties savaitės „GitHub Trending“ projektų katalogas su filtru pagal temą.
+Lietuviškas pirmųjų dešimties savaitės „GitHub Trending“ projektų katalogas.
 
 ## Savaičių archyvas
 
 Laukelyje **Savaitė** galima pasirinkti ankstesnį dešimtuką. Temų filtras rodo pasirinktos savaitės temas, o datos ir šaltinio nuoroda keičiasi kartu su sąrašu. Pradiniame archyve yra 2026 m. lapkričio 16 ir 23 d. „GitStock“ išsaugoti savaitės reitingai. Kiekvienai kalendorinei savaitei paliekamas naujausias tos savaitės nuskaitymas.
+
+Laukelyje **Projekto pavadinimas** galima įvesti dalį pavadinimo. Paieška rodys pasirinktos savaitės projektus, kurie atitinka ir pasirinktą temą. Įvestas tekstas išlieka keičiant savaitę.
 
 ## Savaitinis atnaujinimas
 
