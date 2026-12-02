@@ -1,5 +1,6 @@
 const weekSelect = document.querySelector("#savaite");
 const topicSelect = document.querySelector("#tema");
+const nameSearch = document.querySelector("#pavadinimas");
 const projectList = document.querySelector("#projektai");
 const statusLine = document.querySelector("#rezultatai");
 const cardTemplate = document.querySelector("#kortele");
@@ -50,12 +51,18 @@ async function loadEditions() {
 }
 
 function applyFilter() {
+  const topic = topicSelect.value;
+  const query = nameSearch.value.trim().normalize().toLowerCase();
   let count = 0;
   for (const card of projectList.children) {
-    card.hidden = Boolean(topicSelect.value) && card.dataset.topic !== topicSelect.value;
+    const matchesTopic = !topic || card.dataset.topic === topic;
+    const matchesName = card.dataset.projectName.includes(query);
+    card.hidden = !(matchesTopic && matchesName);
     if (!card.hidden) count += 1;
   }
-  statusLine.textContent = `Rodoma ${count} iš ${projectList.children.length} projektų`;
+  statusLine.textContent = count
+    ? `Rodoma ${count} iš ${projectList.children.length} projektų`
+    : "Projektų pagal pasirinktus filtrus nerasta.";
 }
 
 function showEdition({ date, projects, source }) {
@@ -67,6 +74,7 @@ function showEdition({ date, projects, source }) {
   const cards = projects.map((project, index) => {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
     card.dataset.topic = project.topic;
+    card.dataset.projectName = project.name.normalize().toLowerCase();
     const link = card.querySelector(".project-link");
     link.textContent = project.name;
     link.href = `https://github.com/${project.repository}`;
@@ -105,8 +113,10 @@ async function showCatalog() {
   weekSelect.value = dates[0];
   weekSelect.addEventListener("change", () => showEdition(byDate.get(weekSelect.value)));
   topicSelect.addEventListener("change", applyFilter);
+  nameSearch.addEventListener("input", applyFilter);
   weekSelect.disabled = dates.length < 2;
   topicSelect.disabled = false;
+  nameSearch.disabled = false;
   showEdition(byDate.get(dates[0]));
 }
 

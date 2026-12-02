@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Savaitinis dešimties populiarėjančių „GitHub“ projektų sąrašas.">
   <title>GitHub atradimai</title>
-  <link rel="stylesheet" href="./stilius.css">
-  <script src="./atradimai.js" defer></script>
+  <link rel="stylesheet" href="./stilius.css?v=paieska">
+  <script src="./atradimai.js?v=paieska" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -35,6 +35,10 @@
             <select id="tema" disabled>
               <option value="">Visos temos</option>
             </select>
+          </div>
+          <div class="search-filter">
+            <label for="pavadinimas">Projekto pavadinimas</label>
+            <input id="pavadinimas" type="search" aria-controls="projektai" disabled>
           </div>
         </div>
       </div>
