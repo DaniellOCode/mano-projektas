@@ -3,7 +3,7 @@
 import argparse
 import json
 import re
-from datetime import datetime
+from datetime import date, datetime
 from html import unescape
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -69,15 +69,35 @@ def parse_weekly_page(html, curated):
     return projects
 
 
+def merge_editions(*catalogs):
+    """Keep the newest complete snapshot for each ISO week."""
+    weeks = {}
+    for catalog in catalogs:
+        for edition in [catalog, *catalog.get("archive", [])]:
+            captured = date.fromisoformat(edition["date"])
+            projects = edition["projects"]
+            if len(projects) != 10 or len({project["repository"].lower() for project in projects}) != 10:
+                raise ValueError(f"Incomplete or duplicate projects for {captured}.")
+
+            key = captured.isocalendar()[:2]
+            if key not in weeks or edition["date"] >= weeks[key]["date"]:
+                weeks[key] = {field: value for field, value in edition.items() if field != "archive"}
+
+    latest, *archive = sorted(weeks.values(), key=lambda edition: edition["date"], reverse=True)
+    return {**latest, "archive": archive}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", type=Path, help="Read a saved GitHub Trending page for a local check.")
+    parser.add_argument("--previous", type=Path, help="Path to the last published catalog.")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
-    seed = Path(__file__).resolve().parents[1] / "projektai.json"
-    seed_projects = json.loads(seed.read_text(encoding="utf-8"))["projects"]
-    curated = {project["repository"].lower(): project for project in seed_projects}
+    seed_path = Path(__file__).resolve().parents[1] / "projektai.json"
+    seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous else seed
+    curated = {project["repository"].lower(): project for project in seed["projects"]}
     if args.html:
         html = args.html.read_text(encoding="utf-8")
     else:
@@ -89,8 +109,9 @@ def main():
         "date": datetime.now(ZoneInfo("Europe/Vilnius")).date().isoformat(),
         "projects": parse_weekly_page(html, curated),
     }
-    args.output.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Collected {len(snapshot['projects'])} repositories for {snapshot['date']}.")
+    catalog = merge_editions(seed, previous, snapshot)
+    args.output.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Collected 10 repositories for {snapshot['date']}; {len(catalog['archive'])} weeks archived.")
 
 
 if __name__ == "__main__":
