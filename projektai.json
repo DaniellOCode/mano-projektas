@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Plannotator",
+    "repository": "backnotprop/plannotator",
+    "topic": "Programavimas",
+    "stars": 1222,
+    "description": "Viena vieta peržiūrėti AI agentų planus, palikti pastabas ir aptarti kodo pakeitimus.",
+    "idea": "Prieš kuriant naują puslapio funkciją pažymėti, kurias agento plano dalis reikėtų patikslinti."
+  },
+  {
+    "name": "Stitch Skills",
+    "repository": "google-labs-code/stitch-skills",
+    "topic": "Dizainas",
+    "stars": 2622,
+    "description": "Įgūdžių rinkinys, padedantis programavimo agentams dirbti su „Google Stitch“.",
+    "idea": "Sukurti du katalogo maketus ir pasirinkti tą, kuriame lengviau peržvelgti projektus."
+  },
+  {
+    "name": "Modern Web Guidance",
+    "repository": "GoogleChrome/modern-web-guidance-src",
+    "topic": "Programavimas",
+    "stars": 1487,
+    "description": "Naršyklių API ir šiuolaikinės žiniatinklio kūrimo gairės programavimo agentams.",
+    "idea": "Patikrinti, kaip patobulinti katalogo klaviatūros navigaciją ir pritaikymą telefonams."
+  },
+  {
+    "name": "Nod",
+    "repository": "n8n-io/nod",
+    "topic": "Automatizavimas",
+    "stars": 2504,
+    "description": "Vietiniame kompiuteryje veikiantis asmeninis agentas, galintis atlikti užduotis svetainėse.",
+    "idea": "Surinkti nuorodas ir paruošti trumpą medžiagos sąrašą prieš susitikimą."
+  },
+  {
+    "name": "Open Code Review",
+    "repository": "alibaba/open-code-review",
+    "topic": "Programavimas",
+    "stars": 1761,
+    "description": "Kodo peržiūros įrankis, derinantis automatines taisykles ir kalbos modelio pastabas.",
+    "idea": "Peržiūrėti katalogo pakeitimus prieš sujungiant „pull request“."
+  },
+  {
+    "name": "Last30Days",
+    "repository": "mvanhorn/last30days-skill",
+    "topic": "Tyrimai",
+    "stars": 4939,
+    "description": "AI agento įgūdis, apibendrinantis pastarųjų 30 dienų diskusijas pasirinkta tema.",
+    "idea": "Parengti mėnesio apžvalgą apie atvirojo kodo įrankius, pridedant nuorodas į diskusijas."
+  },
+  {
+    "name": "Chrome DevTools MCP",
+    "repository": "ChromeDevTools/chrome-devtools-mcp",
+    "topic": "Programavimas",
+    "stars": 969,
+    "description": "Leidžia programavimo agentams tikrinti ir derinti svetaines „Chrome“ naršyklėje.",
+    "idea": "Patikrinti, ar visos katalogo kortelės telpa siaurame telefono ekrane."
+  },
+  {
+    "name": "Claude Trading Skills",
+    "repository": "tradermonty/claude-trading-skills",
+    "topic": "Finansai",
+    "stars": 1116,
+    "description": "„Claude Code“ įgūdžių rinkinys rinkos duomenims analizuoti ir grafikams kurti.",
+    "idea": "Naudojant viešus istorinius duomenis parengti kelių indeksų palyginimo grafiką."
+  },
+  {
+    "name": "AG-UI",
+    "repository": "ag-ui-protocol/ag-ui",
+    "topic": "Programavimas",
+    "stars": 883,
+    "description": "Protokolas, sujungiantis AI agentą su programėlės naudotojo sąsaja.",
+    "idea": "Paieškos įrankyje rodyti, kada agentas renka šaltinius ir kada rengia santrauką."
+  },
+  {
+    "name": "Astryx",
+    "repository": "meta/astryx",
+    "topic": "Dizainas",
+    "stars": 1529,
+    "description": "Atvirojo kodo dizaino sistema su pritaikomais sąsajos komponentais.",
+    "idea": "Sukurti suderintos išvaizdos vidinio įrankio mygtukus, formas ir lenteles."
+  }
+]

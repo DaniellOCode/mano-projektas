@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dešimt populiarėjančių „GitHub“ projektų ir idėjos, kaip juos pritaikyti.">
+  <title>GitHub atradimai</title>
+  <link rel="stylesheet" href="./stilius.css">
+  <script src="./atradimai.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="edition">
+        <time datetime="2026-12-02">2026 m. gruodžio 2 d.</time>
+        <a href="https://gitstock.org/trending/weekly/2026-12-02">Savaitės reitingo šaltinis</a>
+      </div>
+      <h1>GitHub <em>atradimai</em></h1>
+      <p>Dešimt šią savaitę iškilusių projektų ir idėjos, kaip juos pritaikyti.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="catalog-title">
+      <div class="catalog-header">
+        <h2 id="catalog-title">Savaitės projektai</h2>
+        <div class="filter">
+          <label for="tema">Tema</label>
+          <select id="tema" disabled>
+            <option value="">Visos temos</option>
+          </select>
+        </div>
+      </div>
+      <p id="rezultatai" class="results" role="status">Įkeliami projektai…</p>
+      <noscript><p>Norint peržiūrėti katalogą ir filtruoti projektus, reikia įjungti „JavaScript“.</p></noscript>
+      <ol class="projects" id="projektai"></ol>
+      <template id="kortele">
+        <li class="project">
+          <article>
+            <div class="project-meta">
+              <span class="rank"></span>
+              <span class="topic"></span>
+              <span class="stars"></span>
+            </div>
+            <h3><a class="project-link"></a></h3>
+            <p class="repo"></p>
+            <p class="description"></p>
+            <div class="idea">
+              <h4>Pritaikymo idėja</h4>
+              <p></p>
+            </div>
+          </article>
+        </li>
+      </template>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/DaniellOCode/mano-projektas">Svetainės kodas „GitHub“</a>
+  </footer>
+</body>
+</html>
