@@ -1,0 +1,51 @@
+name: Atnaujinti savaitės GitHub Trending
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/weekly-trending.yml
+      - scripts/update_trending.py
+      - projektai.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-trending
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Nuskaityti ir patikrinti savaitės dešimtuką
+        run: python3 scripts/update_trending.py --output "$RUNNER_TEMP/trending.json"
+
+      - name: Paskelbti sąrašą duomenų šakoje
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/trending-data; then
+            git switch --track origin/trending-data
+          else
+            git switch --orphan trending-data
+          fi
+
+          cp "$RUNNER_TEMP/trending.json" trending.json
+          git add -- trending.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Atnaujinti savaitės GitHub Trending'
+          git push origin HEAD:refs/heads/trending-data
