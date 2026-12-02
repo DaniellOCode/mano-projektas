@@ -1,3 +1,4 @@
+const languageSelect = document.querySelector("#kalba");
 const weekSelect = document.querySelector("#savaite");
 const topicSelect = document.querySelector("#tema");
 const sortSelect = document.querySelector("#rikiavimas");
@@ -10,10 +11,28 @@ const statusLine = document.querySelector("#rezultatai");
 const cardTemplate = document.querySelector("#kortele");
 const editionDate = document.querySelector("#atnaujinta");
 const sourceLink = document.querySelector("#saltinis");
-const numberFormat = new Intl.NumberFormat("lt-LT");
-const dateFormat = new Intl.DateTimeFormat("lt-LT", { dateStyle: "long", timeZone: "UTC" });
 const liveSnapshot = "https://raw.githubusercontent.com/DaniellOCode/mano-projektas/trending-data/trending.json";
 const weeklySource = "https://github.com/trending?since=weekly";
+let text;
+let numberFormat;
+let dateFormat;
+
+function translatePage() {
+  const language = languageSelect.value;
+  text = messages[language];
+  numberFormat = new Intl.NumberFormat(text.locale);
+  dateFormat = new Intl.DateTimeFormat(text.locale, { dateStyle: "long", timeZone: "UTC" });
+  document.documentElement.lang = language;
+  document.title = text.title;
+  document.querySelector('meta[name="description"]').content = text.description;
+  for (const element of document.querySelectorAll("[data-i18n]")) {
+    element.textContent = text[element.dataset.i18n];
+  }
+}
+
+function topicLabel(topic) {
+  return languageSelect.value === "en" ? englishTopics.get(topic) ?? topic : topic;
+}
 
 function weekStart(date) {
   const monday = new Date(date);
@@ -64,6 +83,7 @@ async function loadEditions() {
 function updateLink() {
   const url = new URL(location.href);
   const filters = {
+    kalba: languageSelect.value === "en" ? "en" : "",
     savaite: weekSelect.value,
     paieska: nameSearch.value,
     tema: topicSelect.value,
@@ -84,11 +104,11 @@ function updateLink() {
 
 async function copyLink() {
   const link = location.href;
-  let message = "Nuoroda nukopijuota.";
+  let message = text.copied;
   try {
     await navigator.clipboard.writeText(link);
   } catch {
-    message = "Nuorodos nukopijuoti nepavyko. Nukopijuok ją iš adreso juostos.";
+    message = text.copyFailed;
   }
   if (location.href === link) {
     copyFeedback.textContent = message;
@@ -106,8 +126,8 @@ function applyFilter() {
     if (!card.hidden) count += 1;
   }
   statusLine.textContent = count
-    ? `Rodoma ${count} iš ${projectList.children.length} projektų`
-    : "Projektų pagal pasirinktus filtrus nerasta.";
+    ? text.results(count, projectList.children.length)
+    : text.noResults;
   updateLink();
 }
 
@@ -130,15 +150,17 @@ function showEdition({ date, projects, source }, selectedTopic) {
     const link = card.querySelector(".project-link");
     link.textContent = project.name;
     link.href = `https://github.com/${project.repository}`;
-    card.querySelector(".rank").textContent = `${rank} vieta`;
-    card.querySelector(".topic").textContent = project.topic;
+    card.querySelector(".rank").textContent = text.rank(rank);
+    card.querySelector(".topic").textContent = topicLabel(project.topic);
     const stars = card.querySelector(".stars");
     stars.textContent = `+${numberFormat.format(project.stars)} ★`;
-    stars.title = "Naujos žvaigždutės per savaitę";
+    stars.title = text.stars;
     card.querySelector(".repo").textContent = project.repository;
-    card.querySelector(".description").textContent = project.description || "Saugyklos aprašymas nepateiktas.";
+    const english = languageSelect.value === "en" ? englishProjects.get(project.repository.toLowerCase()) : undefined;
+    card.querySelector(".description").textContent = english?.[0] || project.description || text.noDescription;
     if (project.idea) {
-      card.querySelector(".idea p").textContent = project.idea;
+      card.querySelector(".idea h4").textContent = text.idea;
+      card.querySelector(".idea p").textContent = english?.[1] || project.idea;
     } else {
       card.querySelector(".idea").remove();
     }
@@ -146,32 +168,44 @@ function showEdition({ date, projects, source }, selectedTopic) {
   });
   projectList.replaceChildren(...cards);
 
-  const topics = [...new Set(projects.map((project) => project.topic))].sort((a, b) => a.localeCompare(b, "lt"));
-  topicSelect.replaceChildren(new Option("Visos temos", ""), ...topics.map((topic) => new Option(topic, topic)));
+  const topics = [...new Set(projects.map((project) => project.topic))];
+  topics.sort((a, b) => topicLabel(a).localeCompare(topicLabel(b), text.locale));
+  topicSelect.replaceChildren(new Option(text.allTopics, ""), ...topics.map((topic) => new Option(topicLabel(topic), topic)));
   topicSelect.value = topics.includes(selectedTopic) ? selectedTopic : "";
   applyFilter();
 }
 
 async function showCatalog() {
+  const params = new URLSearchParams(location.search);
+  languageSelect.value = params.get("kalba") === "en" ? "en" : "lt";
+  translatePage();
+  statusLine.textContent = text.loading;
   const editions = await loadEditions();
   const byWeek = new Map(editions.map((edition) => [weekStart(edition.date), edition]));
   const weeks = [...byWeek.keys()].sort().reverse();
-  const options = weeks.map((week, index) => {
-    const label = dateFormat.format(new Date(byWeek.get(week).date));
-    return new Option(index === 0 ? `${label} (naujausia)` : label, week);
-  });
+  function showWeekOptions(selectedWeek) {
+    const options = weeks.map((week, index) => {
+      const label = dateFormat.format(new Date(byWeek.get(week).date));
+      return new Option(index === 0 ? `${label} (${text.latest})` : label, week);
+    });
+    weekSelect.replaceChildren(...options);
+    weekSelect.value = selectedWeek;
+  }
 
-  const params = new URLSearchParams(location.search);
   const requestedWeek = params.get("savaite");
   const requestedSort = params.get("rikiavimas");
-  weekSelect.replaceChildren(...options);
-  weekSelect.value = byWeek.has(requestedWeek) ? requestedWeek : weeks[0];
+  showWeekOptions(byWeek.has(requestedWeek) ? requestedWeek : weeks[0]);
   nameSearch.value = params.get("paieska") ?? "";
   if ([...sortSelect.options].some((option) => option.value === requestedSort)) {
     sortSelect.value = requestedSort;
   }
 
   const showSelectedEdition = () => showEdition(byWeek.get(weekSelect.value), topicSelect.value);
+  languageSelect.addEventListener("change", () => {
+    translatePage();
+    showWeekOptions(weekSelect.value);
+    showSelectedEdition();
+  });
   weekSelect.addEventListener("change", showSelectedEdition);
   sortSelect.addEventListener("change", showSelectedEdition);
   topicSelect.addEventListener("change", applyFilter);
@@ -189,10 +223,11 @@ async function showCatalog() {
   sortSelect.disabled = false;
   nameSearch.disabled = false;
   showEdition(byWeek.get(weekSelect.value), params.get("tema") ?? "");
+  languageSelect.disabled = false;
   resetFiltersButton.disabled = false;
   copyLinkButton.disabled = false;
 }
 
 showCatalog().catch(() => {
-  statusLine.textContent = "Nepavyko įkelti projektų. Pabandyk atnaujinti puslapį.";
+  statusLine.textContent = text.loadFailed;
 });
