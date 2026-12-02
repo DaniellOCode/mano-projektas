@@ -12,6 +12,8 @@ Laukelyje **Rikiavimas** galima pasirinkti „Trending“ tvarką arba išdėsty
 
 Norėdamas pasidalyti pasirinkta savaite, paieška, tema ir rikiavimu, spustelėk **Kopijuoti nuorodą**. Nuoroda išsaugo savaitę net paskelbus naujesnį dešimtuką.
 
+Mygtukas **Išvalyti filtrus** grąžina naujausią savaitę, tuščią paiešką, visas temas ir „Trending“ tvarką. Adreso juostoje lieka naujausios savaitės nuoroda.
+
 ## Savaitinis atnaujinimas
 
 „GitHub Actions“ atnaujina katalogą pirmadieniais 06:17 UTC ir pirmą kartą po darbo eigos sujungimo su `main`. Atnaujinimą galima paleisti ir rankiniu būdu skiltyje **Actions → Atnaujinti savaitės GitHub Trending → Run workflow**, pasirinkus `main`.

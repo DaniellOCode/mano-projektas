@@ -82,18 +82,20 @@ input[type="search"] { width: 13rem; }
   pointer-events: none;
 }
 
-.copy-link {
+.catalog-button {
   min-height: 2.8rem;
   padding: .5rem .85rem;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--rule);
   border-radius: .35rem;
   background: var(--surface);
-  color: var(--accent);
+  color: var(--text);
   font: inherit;
 }
-.copy-link:enabled { cursor: pointer; }
+.catalog-button:enabled { cursor: pointer; }
+.catalog-button:enabled:hover { border-color: var(--accent); }
+.catalog-button:disabled { opacity: .6; }
+.copy-link { border-color: var(--accent); color: var(--accent); }
 .copy-link:enabled:hover { background: var(--accent); color: var(--background); }
-.copy-link:disabled { opacity: .6; }
 .catalog-feedback {
   display: flex;
   flex-wrap: wrap;
