@@ -6,50 +6,58 @@
   <meta name="description" content="Savaitinis dešimties populiarėjančių „GitHub“ projektų sąrašas.">
   <title>GitHub atradimai</title>
   <link rel="stylesheet" href="./stilius.css?v=filtru-isvalymas">
-  <script src="./atradimai.js?v=filtru-isvalymas" defer></script>
+  <script src="./vertimai.js?v=kalba" defer></script>
+  <script src="./atradimai.js?v=kalba" defer></script>
 </head>
 <body>
   <header class="hero">
     <div class="wrap">
       <div class="edition">
         <time id="atnaujinta" hidden></time>
-        <a id="saltinis" href="https://github.com/trending?since=weekly">Savaitės reitingo šaltinis</a>
+        <a id="saltinis" href="https://github.com/trending?since=weekly" data-i18n="source">Savaitės reitingo šaltinis</a>
+        <div class="filter">
+          <label for="kalba" data-i18n="language">Kalba</label>
+          <select id="kalba" disabled>
+            <option value="lt" lang="lt">Lietuvių</option>
+            <option value="en" lang="en">English</option>
+          </select>
+        </div>
       </div>
-      <h1>GitHub <em>atradimai</em></h1>
-      <p>Savaitės „GitHub Trending“ dešimtukai. Naujas sąrašas skelbiamas pirmadieniais.</p>
+      <h1>GitHub <em data-i18n="titleAccent">atradimai</em></h1>
+      <p data-i18n="intro">Savaitės „GitHub Trending“ dešimtukai. Naujas sąrašas skelbiamas pirmadieniais.</p>
     </div>
   </header>
   <main class="wrap">
     <section aria-labelledby="catalog-title">
       <div class="catalog-header">
-        <h2 id="catalog-title">Savaitės projektai</h2>
+        <h2 id="catalog-title" data-i18n="catalog">Savaitės projektai</h2>
         <div class="filters">
           <div class="filter">
-            <label for="savaite">Savaitė</label>
+            <label for="savaite" data-i18n="week">Savaitė</label>
             <select id="savaite" disabled>
-              <option>Kraunamas archyvas…</option>
+              <option data-i18n="loadingArchive">Kraunamas archyvas…</option>
             </select>
           </div>
           <div class="filter">
-            <label for="tema">Tema</label>
+            <label for="tema" data-i18n="topic">Tema</label>
             <select id="tema" disabled>
-              <option value="">Visos temos</option>
+              <option value="" data-i18n="allTopics">Visos temos</option>
             </select>
           </div>
           <div class="filter">
-            <label for="rikiavimas">Rikiavimas</label>
+            <label for="rikiavimas" data-i18n="sort">Rikiavimas</label>
             <select id="rikiavimas" aria-controls="projektai" disabled>
-              <option value="trending">„Trending“ tvarka</option>
-              <option value="stars-desc">Daugiausia savaitės žvaigždučių</option>
-              <option value="stars-asc">Mažiausia savaitės žvaigždučių</option>
+              <option value="trending" data-i18n="trending">„Trending“ tvarka</option>
+              <option value="stars-desc" data-i18n="mostStars">Daugiausia savaitės žvaigždučių</option>
+              <option value="stars-asc" data-i18n="fewestStars">Mažiausia savaitės žvaigždučių</option>
             </select>
           </div>
           <div class="search-filter">
-            <label for="pavadinimas">Projekto pavadinimas</label>
+            <label for="pavadinimas" data-i18n="search">Projekto pavadinimas</label>
             <input id="pavadinimas" type="search" aria-controls="projektai" disabled>
           </div>
-          <button id="isvalyti-filtrus" class="catalog-button" type="button" aria-controls="projektai" disabled>Išvalyti filtrus</button>
-          <button id="kopijuoti-nuoroda" class="catalog-button copy-link" type="button" disabled>Kopijuoti nuorodą</button>
+          <button id="isvalyti-filtrus" class="catalog-button" type="button" aria-controls="projektai" data-i18n="reset" disabled>Išvalyti filtrus</button>
+          <button id="kopijuoti-nuoroda" class="catalog-button copy-link" type="button" data-i18n="copy" disabled>Kopijuoti nuorodą</button>
         </div>
       </div>
       <div class="catalog-feedback">
@@ -79,7 +87,7 @@
     </section>
   </main>
   <footer class="wrap">
-    <a href="https://github.com/DaniellOCode/mano-projektas">Svetainės kodas „GitHub“</a>
+    <a href="https://github.com/DaniellOCode/mano-projektas" data-i18n="code">Svetainės kodas „GitHub“</a>
   </footer>
 </body>
 </html>
