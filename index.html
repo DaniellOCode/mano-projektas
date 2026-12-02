@@ -16,18 +16,26 @@
         <a id="saltinis" href="https://github.com/trending?since=weekly">Savaitės reitingo šaltinis</a>
       </div>
       <h1>GitHub <em>atradimai</em></h1>
-      <p>Dešimt savaitės „GitHub Trending“ projektų. Sąrašas atnaujinamas pirmadieniais.</p>
+      <p>Savaitės „GitHub Trending“ dešimtukai. Naujas sąrašas skelbiamas pirmadieniais.</p>
     </div>
   </header>
   <main class="wrap">
     <section aria-labelledby="catalog-title">
       <div class="catalog-header">
         <h2 id="catalog-title">Savaitės projektai</h2>
-        <div class="filter">
-          <label for="tema">Tema</label>
-          <select id="tema" disabled>
-            <option value="">Visos temos</option>
-          </select>
+        <div class="filters">
+          <div class="filter">
+            <label for="savaite">Savaitė</label>
+            <select id="savaite" disabled>
+              <option>Kraunamas archyvas…</option>
+            </select>
+          </div>
+          <div class="filter">
+            <label for="tema">Tema</label>
+            <select id="tema" disabled>
+              <option value="">Visos temos</option>
+            </select>
+          </div>
         </div>
       </div>
       <p id="rezultatai" class="results" role="status">Įkeliami projektai…</p>

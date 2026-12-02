@@ -29,7 +29,13 @@ jobs:
           fetch-depth: 0
 
       - name: Nuskaityti ir patikrinti savaitės dešimtuką
-        run: python3 scripts/update_trending.py --output "$RUNNER_TEMP/trending.json"
+        run: |
+          args=(--output "$RUNNER_TEMP/trending.json")
+          if git show-ref --verify --quiet refs/remotes/origin/trending-data; then
+            git show origin/trending-data:trending.json > "$RUNNER_TEMP/previous-trending.json"
+            args+=(--previous "$RUNNER_TEMP/previous-trending.json")
+          fi
+          python3 scripts/update_trending.py "${args[@]}"
 
       - name: Paskelbti sąrašą duomenų šakoje
         run: |
