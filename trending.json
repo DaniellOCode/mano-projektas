@@ -1,88 +1,163 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-14",
   "projects": [
     {
-      "name": "Plannotator",
-      "topic": "Programavimas",
-      "description": "Viena vieta peržiūrėti AI agentų planus, palikti pastabas ir aptarti kodo pakeitimus.",
-      "repository": "backnotprop/plannotator",
-      "stars": 1222,
-      "idea": "Prieš kuriant naują puslapio funkciją pažymėti, kurias agento plano dalis reikėtų patikslinti."
+      "name": "magnitude",
+      "topic": "Dirbtinis intelektas",
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "repository": "magnitudedev/magnitude",
+      "stars": 8800
     },
     {
-      "name": "Stitch Skills",
+      "name": "icm-architect",
       "topic": "Dizainas",
-      "description": "Įgūdžių rinkinys, padedantis programavimo agentams dirbti su „Google Stitch“.",
-      "repository": "google-labs-code/stitch-skills",
-      "stars": 2622,
-      "idea": "Sukurti du katalogo maketus ir pasirinkti tą, kuriame lengviau peržvelgti projektus."
+      "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+      "repository": "RinDig/icm-architect",
+      "stars": 5251
     },
     {
-      "name": "Modern Web Guidance",
-      "topic": "Programavimas",
-      "description": "Naršyklių API ir šiuolaikinės žiniatinklio kūrimo gairės programavimo agentams.",
-      "repository": "GoogleChrome/modern-web-guidance-src",
-      "stars": 1487,
-      "idea": "Patikrinti, kaip patobulinti katalogo klaviatūros navigaciją ir pritaikymą telefonams."
-    },
-    {
-      "name": "Nod",
+      "name": "LangBot",
       "topic": "Automatizavimas",
-      "description": "Vietiniame kompiuteryje veikiantis asmeninis agentas, galintis atlikti užduotis svetainėse.",
-      "repository": "n8n-io/nod",
-      "stars": 2504,
-      "idea": "Surinkti nuorodas ir paruošti trumpą medžiagos sąrašą prieš susitikimą."
+      "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "repository": "langbot-app/LangBot",
+      "stars": 4981
     },
     {
-      "name": "Open Code Review",
+      "name": "context-mode",
       "topic": "Programavimas",
-      "description": "Kodo peržiūros įrankis, derinantis automatines taisykles ir kalbos modelio pastabas.",
-      "repository": "alibaba/open-code-review",
-      "stars": 1761,
-      "idea": "Peržiūrėti katalogo pakeitimus prieš sujungiant „pull request“."
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "repository": "mksglu/context-mode",
+      "stars": 3596
     },
     {
-      "name": "Last30Days",
-      "topic": "Tyrimai",
-      "description": "AI agento įgūdis, apibendrinantis pastarųjų 30 dienų diskusijas pasirinkta tema.",
-      "repository": "mvanhorn/last30days-skill",
-      "stars": 4939,
-      "idea": "Parengti mėnesio apžvalgą apie atvirojo kodo įrankius, pridedant nuorodas į diskusijas."
+      "name": "basalt",
+      "topic": "Kita",
+      "description": "Local inference engine optimized for NVIDIA Blackwell",
+      "repository": "jesdga95/basalt",
+      "stars": 3397
     },
     {
-      "name": "Chrome DevTools MCP",
+      "name": "Decepticon",
+      "topic": "Dirbtinis intelektas",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "repository": "BitterSecurity/Decepticon",
+      "stars": 3924
+    },
+    {
+      "name": "openui",
+      "topic": "Kita",
+      "description": "The Open Standard for Generative UI",
+      "repository": "thesysdev/openui",
+      "stars": 4643
+    },
+    {
+      "name": "Strata",
+      "topic": "Dirbtinis intelektas",
+      "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+      "repository": "Niko1221/Strata",
+      "stars": 9653
+    },
+    {
+      "name": "worldmonitor",
       "topic": "Programavimas",
-      "description": "Leidžia programavimo agentams tikrinti ir derinti svetaines „Chrome“ naršyklėje.",
-      "repository": "ChromeDevTools/chrome-devtools-mcp",
-      "stars": 969,
-      "idea": "Patikrinti, ar visos katalogo kortelės telpa siaurame telefono ekrane."
+      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "repository": "koala73/worldmonitor",
+      "stars": 2340
     },
     {
-      "name": "Claude Trading Skills",
-      "topic": "Finansai",
-      "description": "„Claude Code“ įgūdžių rinkinys rinkos duomenims analizuoti ir grafikams kurti.",
-      "repository": "tradermonty/claude-trading-skills",
-      "stars": 1116,
-      "idea": "Naudojant viešus istorinius duomenis parengti kelių indeksų palyginimo grafiką."
-    },
-    {
-      "name": "AG-UI",
+      "name": "orca",
       "topic": "Programavimas",
-      "description": "Protokolas, sujungiantis AI agentą su programėlės naudotojo sąsaja.",
-      "repository": "ag-ui-protocol/ag-ui",
-      "stars": 883,
-      "idea": "Paieškos įrankyje rodyti, kada agentas renka šaltinius ir kada rengia santrauką."
-    },
-    {
-      "name": "Astryx",
-      "topic": "Dizainas",
-      "description": "Atvirojo kodo dizaino sistema su pritaikomais sąsajos komponentais.",
-      "repository": "meta/astryx",
-      "stars": 1529,
-      "idea": "Sukurti suderintos išvaizdos vidinio įrankio mygtukus, formas ir lenteles."
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "repository": "stablyai/orca",
+      "stars": 19830
     }
   ],
   "archive": [
+    {
+      "date": "2026-12-02",
+      "projects": [
+        {
+          "name": "Plannotator",
+          "topic": "Programavimas",
+          "description": "Viena vieta peržiūrėti AI agentų planus, palikti pastabas ir aptarti kodo pakeitimus.",
+          "repository": "backnotprop/plannotator",
+          "stars": 1222,
+          "idea": "Prieš kuriant naują puslapio funkciją pažymėti, kurias agento plano dalis reikėtų patikslinti."
+        },
+        {
+          "name": "Stitch Skills",
+          "topic": "Dizainas",
+          "description": "Įgūdžių rinkinys, padedantis programavimo agentams dirbti su „Google Stitch“.",
+          "repository": "google-labs-code/stitch-skills",
+          "stars": 2622,
+          "idea": "Sukurti du katalogo maketus ir pasirinkti tą, kuriame lengviau peržvelgti projektus."
+        },
+        {
+          "name": "Modern Web Guidance",
+          "topic": "Programavimas",
+          "description": "Naršyklių API ir šiuolaikinės žiniatinklio kūrimo gairės programavimo agentams.",
+          "repository": "GoogleChrome/modern-web-guidance-src",
+          "stars": 1487,
+          "idea": "Patikrinti, kaip patobulinti katalogo klaviatūros navigaciją ir pritaikymą telefonams."
+        },
+        {
+          "name": "Nod",
+          "topic": "Automatizavimas",
+          "description": "Vietiniame kompiuteryje veikiantis asmeninis agentas, galintis atlikti užduotis svetainėse.",
+          "repository": "n8n-io/nod",
+          "stars": 2504,
+          "idea": "Surinkti nuorodas ir paruošti trumpą medžiagos sąrašą prieš susitikimą."
+        },
+        {
+          "name": "Open Code Review",
+          "topic": "Programavimas",
+          "description": "Kodo peržiūros įrankis, derinantis automatines taisykles ir kalbos modelio pastabas.",
+          "repository": "alibaba/open-code-review",
+          "stars": 1761,
+          "idea": "Peržiūrėti katalogo pakeitimus prieš sujungiant „pull request“."
+        },
+        {
+          "name": "Last30Days",
+          "topic": "Tyrimai",
+          "description": "AI agento įgūdis, apibendrinantis pastarųjų 30 dienų diskusijas pasirinkta tema.",
+          "repository": "mvanhorn/last30days-skill",
+          "stars": 4939,
+          "idea": "Parengti mėnesio apžvalgą apie atvirojo kodo įrankius, pridedant nuorodas į diskusijas."
+        },
+        {
+          "name": "Chrome DevTools MCP",
+          "topic": "Programavimas",
+          "description": "Leidžia programavimo agentams tikrinti ir derinti svetaines „Chrome“ naršyklėje.",
+          "repository": "ChromeDevTools/chrome-devtools-mcp",
+          "stars": 969,
+          "idea": "Patikrinti, ar visos katalogo kortelės telpa siaurame telefono ekrane."
+        },
+        {
+          "name": "Claude Trading Skills",
+          "topic": "Finansai",
+          "description": "„Claude Code“ įgūdžių rinkinys rinkos duomenims analizuoti ir grafikams kurti.",
+          "repository": "tradermonty/claude-trading-skills",
+          "stars": 1116,
+          "idea": "Naudojant viešus istorinius duomenis parengti kelių indeksų palyginimo grafiką."
+        },
+        {
+          "name": "AG-UI",
+          "topic": "Programavimas",
+          "description": "Protokolas, sujungiantis AI agentą su programėlės naudotojo sąsaja.",
+          "repository": "ag-ui-protocol/ag-ui",
+          "stars": 883,
+          "idea": "Paieškos įrankyje rodyti, kada agentas renka šaltinius ir kada rengia santrauką."
+        },
+        {
+          "name": "Astryx",
+          "topic": "Dizainas",
+          "description": "Atvirojo kodo dizaino sistema su pritaikomais sąsajos komponentais.",
+          "repository": "meta/astryx",
+          "stars": 1529,
+          "idea": "Sukurti suderintos išvaizdos vidinio įrankio mygtukus, formas ir lenteles."
+        }
+      ]
+    },
     {
       "date": "2026-11-23",
       "source": "gitstock",
