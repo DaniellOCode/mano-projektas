@@ -18,7 +18,7 @@ Laukelyje **Kalba** galima pasirinkti lietuvių arba anglų kalbą. Bendrinama n
 
 ## Savaitinis atnaujinimas
 
-„GitHub Actions“ atnaujina katalogą pirmadieniais 06:17 UTC ir pirmą kartą po darbo eigos sujungimo su `main`. Atnaujinimą galima paleisti ir rankiniu būdu skiltyje **Actions → Atnaujinti savaitės GitHub Trending → Run workflow**, pasirinkus `main`.
+„GitHub Actions“ atnaujina katalogą pirmadieniais 06:17 UTC. Antradieniais tuo pačiu laiku vykdomas atsarginis paleidimas, kuris praleidžia jau paskelbtą savaitę. Darbo eiga paleidžiama ir pasikeitus katalogo šaltiniams šakoje `main`. Atnaujinimą galima paleisti rankiniu būdu skiltyje **Actions → Atnaujinti savaitės GitHub Trending → Run workflow**, pasirinkus `main`.
 
 Darbo eiga išsaugo patikrintą dešimtuką ir savaičių archyvą šakos `trending-data` faile `trending.json`. „GitHub Pages“ svetainės kodą skelbia iš `main`, o puslapis įkelia katalogą iš duomenų šakos. Nepavykus nuskaityti reitingo, ankstesnis failas lieka prieinamas. Jei naršyklė negali įkelti duomenų šakos failo, puslapis rodo pradinę atranką ir pridėtus istorinius sąrašus iš `projektai.json`.
 

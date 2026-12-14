@@ -3,6 +3,7 @@ name: Atnaujinti savaitės GitHub Trending
 on:
   schedule:
     - cron: "17 6 * * 1"
+    - cron: "17 6 * * 2"
   workflow_dispatch:
   push:
     branches: [main]
@@ -29,15 +30,23 @@ jobs:
           fetch-depth: 0
 
       - name: Nuskaityti ir patikrinti savaitės dešimtuką
+        id: collect
         run: |
           args=(--output "$RUNNER_TEMP/trending.json")
           if git show-ref --verify --quiet refs/remotes/origin/trending-data; then
             git show origin/trending-data:trending.json > "$RUNNER_TEMP/previous-trending.json"
             args+=(--previous "$RUNNER_TEMP/previous-trending.json")
           fi
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            args+=(--skip-current-week)
+          fi
           python3 scripts/update_trending.py "${args[@]}"
+          if [[ -f "$RUNNER_TEMP/trending.json" ]]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Paskelbti sąrašą duomenų šakoje
+        if: steps.collect.outputs.publish == 'true'
         run: |
           if git show-ref --verify --quiet refs/remotes/origin/trending-data; then
             git switch --track origin/trending-data

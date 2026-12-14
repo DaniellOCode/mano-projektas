@@ -91,12 +91,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--html", type=Path, help="Read a saved GitHub Trending page for a local check.")
     parser.add_argument("--previous", type=Path, help="Path to the last published catalog.")
+    parser.add_argument("--skip-current-week", action="store_true", help="Skip a week already published.")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
 
     seed_path = Path(__file__).resolve().parents[1] / "projektai.json"
     seed = json.loads(seed_path.read_text(encoding="utf-8"))
     previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous else seed
+    today = datetime.now(ZoneInfo("Europe/Vilnius")).date()
+    if args.skip_current_week and args.previous:
+        published = date.fromisoformat(previous["date"])
+        if published.isocalendar()[:2] == today.isocalendar()[:2]:
+            print(f"This week's catalog was already published on {published}.")
+            return
+
     curated = {project["repository"].lower(): project for project in seed["projects"]}
     if args.html:
         html = args.html.read_text(encoding="utf-8")
@@ -106,7 +114,7 @@ def main():
             html = response.read().decode("utf-8")
 
     snapshot = {
-        "date": datetime.now(ZoneInfo("Europe/Vilnius")).date().isoformat(),
+        "date": today.isoformat(),
         "projects": parse_weekly_page(html, curated),
     }
     catalog = merge_editions(seed, previous, snapshot)
